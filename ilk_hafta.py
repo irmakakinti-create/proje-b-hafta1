@@ -4,7 +4,7 @@ video_yolu = "test.mp4"
 cap = cv2.VideoCapture(video_yolu)
 
 if not cap.isOpened():
-    print("Hata: Video dosyası açılamadı!")
+    print("Hata: Video dosyasi açilmadi!")
     exit()
 
 fps = cap.get(cv2.CAP_PROP_FPS)
@@ -14,7 +14,7 @@ while True:
     ret, frame = cap.read()
 
     if not ret:
-        print("Kare okuma tamamlandı (video sonuna gelindi veya kare okunamadı).")
+        print("Kare okuma tamamlandi (video sonuna gelindi veya kare okunamadi).")
         break
 
     kare_sayisi += 1
@@ -26,11 +26,11 @@ while True:
     cv2.imshow("Ilk Hafta - Video Okuma", kucuk_kare)
 
     if cv2.waitKey(16) & 0xFF == ord("q"):
-        print("Kullanıcı 'q' tuşu ile videoyu erken kapattı.")
+        print("Kullanici 'q' tuşu ile videoyu erken kapatti.")
         break
 
 print(f"Video FPS değeri: {fps:.2f}")
-print(f"Toplam okunan kare sayısı: {kare_sayisi}")
+print(f"Toplam okunan kare sayisi: {kare_sayisi}")
 
 cap.release()
 cv2.destroyAllWindows()
